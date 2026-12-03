@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.zavarykin.spring_ai.tools.DeveloperTools;
 import com.zavarykin.spring_ai.tools.TaskTools;
+import com.zavarykin.spring_ai.tools.WeatherTools;
 
 import reactor.core.publisher.Flux;
 
@@ -19,10 +20,11 @@ public class ChatService {
         ChatClient.Builder builder,
         ChatMemory chatMemory,
         DeveloperTools developerTools,
-        TaskTools taskTools
+        TaskTools taskTools,
+        WeatherTools weatherTools
     ) {
         this.chatClient = builder.defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
-        .defaultTools(developerTools, taskTools)
+        .defaultTools(developerTools, taskTools, weatherTools)
         .build();
     }
 
