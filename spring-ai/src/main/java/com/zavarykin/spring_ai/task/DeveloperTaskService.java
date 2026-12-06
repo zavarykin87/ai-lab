@@ -1,12 +1,17 @@
 package com.zavarykin.spring_ai.task;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.validation.annotation.Validated;
+
+import jakarta.validation.constraints.NotBlank;
 
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
 @Service
+@Validated
 public class DeveloperTaskService {
 
     private static final Set<String> ALLOWED_STATUSES = Set.of("TODO", "IN_PROGRESS", "DONE");
@@ -17,12 +22,12 @@ public class DeveloperTaskService {
         this.repository = repository;
     }
 
-    public List<DeveloperTask> findByStatus(String status) {
+    @Transactional(readOnly = true)
+    public List<DeveloperTask> findByStatus(@NotBlank String status) {
+        return repository.findByStatus(normalizeStatus(status));
+    }
 
-        if (status == null) {
-            throw new IllegalArgumentException("Task status is required");
-        }
-        
+    private String normalizeStatus(String status) {
         String normalized = status.trim()
                 .toUpperCase(Locale.ROOT)
                 .replace(' ', '_')
@@ -33,8 +38,9 @@ public class DeveloperTaskService {
                     "Unsupported task status: " + status
             );
         }
-
-        return repository.findByStatus(normalized);
+        return normalized;
     }
+
+   
 }
 
