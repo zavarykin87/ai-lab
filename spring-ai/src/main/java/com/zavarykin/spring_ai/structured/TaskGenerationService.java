@@ -43,11 +43,38 @@ public class TaskGenerationService {
         TaskDraft draft = chatClient.prompt()
                 .user(message)
                 .call()
-                .entity(TaskDraft.class);
+                .entity(TaskDraft.class,
+                        spec -> spec
+                                .useProviderStructuredOutput()
+                                .validateSchema());
 
         validateDraft(draft);
 
         return draft;
+    }
+
+    public TaskPlan generatePlan(String message) {
+
+        TaskPlan plan = chatClient.prompt()
+                .system("""
+                        You are a senior Java architect.
+                        Break the user's feature request into
+                        at most 10 implementation tasks.
+                        Estimate each task in hours.
+                        """)
+                .user(message)
+                .call()
+                .entity(TaskPlan.class, spec -> spec
+                        .useProviderStructuredOutput()
+                        .validateSchema());
+
+        if (plan == null || !validator.validate(plan).isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_GATEWAY,
+                    "The model generated an invalid task plan");
+        }
+
+        return plan;
     }
 
     private void validateDraft(TaskDraft draft) {
