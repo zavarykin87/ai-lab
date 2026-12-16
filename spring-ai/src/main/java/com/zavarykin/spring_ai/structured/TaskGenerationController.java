@@ -17,4 +17,9 @@ public class TaskGenerationController {
     public TaskDraft generateTask(@Valid @RequestBody TaskGenerationRequest request) {
         return generationService.generateTask(request.message());
     }
+
+    @PostMapping("/plan")
+    public TaskPlan generatePlan(@Valid @RequestBody TaskGenerationRequest request) {
+        return generationService.generatePlan(request.message());
+    }
 }
