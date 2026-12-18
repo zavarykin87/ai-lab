@@ -1,4 +1,4 @@
-package com.zavarykin.spring_ai;
+package com.zavarykin.spring_ai.chat;
 
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;

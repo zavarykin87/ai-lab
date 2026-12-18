@@ -10,6 +10,8 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import com.zavarykin.spring_ai.chat.ChatService;
+
 // ./mvnw -Pintegration test
 @Tag("integration")
 @SpringBootTest 

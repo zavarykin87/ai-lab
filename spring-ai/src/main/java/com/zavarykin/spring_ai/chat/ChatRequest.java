@@ -1,4 +1,4 @@
-package com.zavarykin.spring_ai;
+package com.zavarykin.spring_ai.chat;
 
 import jakarta.validation.constraints.NotBlank;
 

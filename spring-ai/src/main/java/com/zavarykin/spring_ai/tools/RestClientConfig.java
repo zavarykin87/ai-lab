@@ -1,4 +1,4 @@
-package com.zavarykin.spring_ai;
+package com.zavarykin.spring_ai.tools;
 
 import java.net.http.HttpClient;
 import java.time.Duration;
